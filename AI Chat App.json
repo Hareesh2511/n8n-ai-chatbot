@@ -1,0 +1,89 @@
+{
+  "name": "AI Chat App",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "cf97258a-bac5-4719-8655-fb6cbb2baba6",
+      "name": "When chat message received",
+      "webhookId": "7869b42d-969a-410f-902a-f95712853418"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "10087d05-f503-4f8c-b57b-c02504a57113",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        176
+      ],
+      "id": "1935c621-aaad-4792-b71a-6e3f1da2ad2d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "t5AqhC7jRWziMzIK",
+          "name": "Groq account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "afb02dc0-ffbc-4f38-bcd8-c969d7fca4c6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ef6014b120215f13ce5b1ec2a1d2408dc65a0e47b53515106541e97a22bd4378"
+  },
+  "id": "EYv91doOsBv1VWKU",
+  "tags": []
+}
